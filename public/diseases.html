@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="diseases.title">Disease Information</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <i class="fas fa-leaf"></i>
+            <span data-i18n="home.title">Seasons of Health</span>
+        </div>
+        <div class="hamburger" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" data-i18n="ui.menu.home">Home</a></li>
+            <li><a href="assistant.html" data-i18n="ui.menu.assistant">AI Assistant</a></li>
+            <li><a href="diseases.html" data-i18n="ui.menu.diseases">Disease Information</a></li>
+            <li><a href="selfcare.html" data-i18n="ui.menu.selfCare">Self-Care Tips</a></li>
+            <li><a href="healthcenters.html" data-i18n="ui.menu.healthCenters">Health Centers</a></li>
+            <li><a href="contact.html" data-i18n="ui.menu.contact">Contact Us</a></li>
+        </ul>
+    </nav>
+    <div class="side-menu" id="sideMenu">
+        <ul>
+            <li><a href="index.html"><i class="fas fa-home"></i> <span data-i18n="ui.menu.home">Home</span></a></li>
+            <li><a href="assistant.html"><i class="fas fa-robot"></i> <span data-i18n="ui.menu.assistant">AI Assistant</span></a></li>
+            <li><a href="diseases.html"><i class="fas fa-stethoscope"></i> <span data-i18n="ui.menu.diseases">Disease Information</span></a></li>
+            <li><a href="selfcare.html"><i class="fas fa-heart"></i> <span data-i18n="ui.menu.selfCare">Self-Care Tips</span></a></li>
+            <li><a href="healthcenters.html"><i class="fas fa-hospital"></i> <span data-i18n="ui.menu.healthCenters">Health Centers</span></a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> <span data-i18n="ui.menu.contact">Contact Us</span></a></li>
+        </ul>
+    </div>
+    <div class="overlay" id="overlay" onclick="closeMenu()"></div>
+    <main>
+        <h1 data-i18n="diseases.title">Disease Information</h1>
+        <p data-i18n="diseases.subtitle">Learn about common seasonal diseases and their symptoms</p>
+        <div class="disease-grid">
+            <div class="disease-card" onclick="showDiseaseDetails('flu')">
+                <h3 data-i18n="diseases.commonDiseases.flu.name">Influenza (Flu)</h3>
+                <p data-i18n="diseases.commonDiseases.flu.description">A contagious respiratory illness caused by influenza viruses.</p>
+                <strong data-i18n="diseases.commonDiseases.flu.symptoms">Symptoms:</strong> <span data-i18n="diseases.commonDiseases.flu.symptoms">Fever, cough, sore throat, body aches, fatigue</span><br>
+                <strong data-i18n="diseases.commonDiseases.flu.prevention">Prevention:</strong> <span data-i18n="diseases.commonDiseases.flu.prevention">Annual flu vaccine, hand washing, avoiding close contact with sick people</span>
+                <button class="learn-more-btn" onclick="learnMore('dengue')">Learn More</button>
+            </div>
+            <div class="disease-card" onclick="showDiseaseDetails('cold')">
+                <h3 data-i18n="diseases.commonDiseases.cold.name">Common Cold</h3>
+                <p data-i18n="diseases.commonDiseases.cold.description">A viral infection of the upper respiratory tract.</p>
+                <strong data-i18n="diseases.commonDiseases.cold.symptoms">Symptoms:</strong> <span data-i18n="diseases.commonDiseases.cold.symptoms">Runny nose, sore throat, cough, congestion, sneezing</span><br>
+                <strong data-i18n="diseases.commonDiseases.cold.prevention">Prevention:</strong> <span data-i18n="diseases.commonDiseases.cold.prevention">Hand washing, avoiding touching face, staying away from sick people</span>
+                <button class="learn-more-btn" onclick="learnMore('malaria')">Learn More</button>
+            </div>
+            <div class="disease-card" onclick="showDiseaseDetails('malaria')">
+                <h3 data-i18n="diseases.commonDiseases.malaria.name">Malaria</h3>
+                <p data-i18n="diseases.commonDiseases.malaria.description">A mosquito-borne infectious disease.</p>
+                <strong data-i18n="diseases.commonDiseases.malaria.symptoms">Symptoms:</strong> <span data-i18n="diseases.commonDiseases.malaria.symptoms">Fever, chills, headache, nausea, muscle pain</span><br>
+                <strong data-i18n="diseases.commonDiseases.malaria.prevention">Prevention:</strong> <span data-i18n="diseases.commonDiseases.malaria.prevention">Mosquito nets, insect repellents, antimalarial medication</span>
+                <button class="learn-more-btn" onclick="learnMore('${disease}')">Learn More</button>
+            </div>
+            <div class="disease-card" onclick="showDiseaseDetails('dengue')">
+                <h3 data-i18n="diseases.commonDiseases.dengue.name">Dengue Fever</h3>
+                <p data-i18n="diseases.commonDiseases.dengue.description">A mosquito-borne viral infection.</p>
+                <strong data-i18n="diseases.commonDiseases.dengue.symptoms">Symptoms:</strong> <span data-i18n="diseases.commonDiseases.dengue.symptoms">High fever, severe headache, pain behind eyes, joint and muscle pain</span><br>
+                <strong data-i18n="diseases.commonDiseases.dengue.prevention">Prevention:</strong> <span data-i18n="diseases.commonDiseases.dengue.prevention">Mosquito control, wearing long sleeves, using repellents</span>
+                <button class="learn-more-btn" onclick="learnMore('cold')">Learn More</button>
+            </div>
+            <div class="disease-card" onclick="showDiseaseDetails('diarrhea')">
+                <h3 data-i18n="diseases.commonDiseases.diarrhea.name">Seasonal Diarrhea</h3>
+                <p data-i18n="diseases.commonDiseases.diarrhea.description">Often caused by contaminated food or water during monsoon.</p>
+    <script>
+        // Load translations for diseases page
+        let translations = {};
+        fetch('../translations/en.json')
+            .then(response => response.json())
+            .then(data => {
+                translations = data;
+                window.translations = data;
+                // Update current language if Telugu is selected
+                const savedLanguage = localStorage.getItem('language') || 'en';
+                if (savedLanguage === 'te') {
+                    fetch('../translations/te.json')
+                        .then(response => response.json())
+                        .then(teData => {
+                            translations = teData;
+                            window.translations = teData;
+                            updateDiseaseUI();
+                        });
+                }
+            });
+
+        function showDiseaseDetails(diseaseKey) {
+            const modal = document.getElementById('diseaseModal');
+            const details = document.getElementById('diseaseDetails');
+
+            // Get disease data from translations
+            const diseaseData = window.translations?.diseases?.commonDiseases?.[diseaseKey];
+            if (!diseaseData) return;
+
+            details.innerHTML = `
+                <h2>${diseaseData.name}</h2>
+                <p><strong>${getTranslation('diseases.commonDiseases.flu.description') || 'Description'}:</strong> ${diseaseData.description}</p>
+                <p><strong>${getTranslation('diseases.commonDiseases.flu.symptoms') || 'Symptoms'}:</strong> ${diseaseData.symptoms}</p>
+                <p><strong>${getTranslation('diseases.commonDiseases.flu.causes') || 'Causes'}:</strong> ${diseaseData.causes || getTranslation('diseases.commonDiseases.flu.causes') || 'Not specified'}</p>
+                <p><strong>${getTranslation('diseases.commonDiseases.flu.prevention') || 'Prevention'}:</strong> ${diseaseData.prevention}</p>
+                <p><strong>${getTranslation('diseases.commonDiseases.flu.treatments') || 'Treatments'}:</strong> ${diseaseData.treatments || getTranslation('diseases.commonDiseases.flu.treatments') || 'Not specified'}</p>
+                <p style="color: #e74c3c; font-size: 14px; margin-top: 15px;"><em>⚠️ ${getTranslation('disclaimers.medical')}</em></p>
+            `;
+
+            modal.style.display = 'block';
+        }
+
+        function learnMore(diseaseKey) {
+            // Redirect to assistant page with disease query
+            const diseaseNames = {
+                'flu': 'Influenza',
+                'cold': 'Common Cold',
+                'malaria': 'Malaria',
+                'dengue': 'Dengue Fever',
+                'diarrhea': 'Seasonal Diarrhea'
+            };
+
+            const diseaseName = diseaseNames[diseaseKey] || diseaseKey;
+            const query = `Tell me more about ${diseaseName} symptoms, causes, prevention, and treatments`;
+
+            // Store query in session storage to be picked up by assistant page
+            sessionStorage.setItem('assistantQuery', query);
+            sessionStorage.setItem('sourcePage', 'diseases');
+
+            // Redirect to assistant page
+            window.location.href = 'assistant.html';
+        }
+
+        function closeModal() {
+            document.getElementById('diseaseModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('diseaseModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        function getTranslation(key) {
+            return window.translations ? window.translations[key] || key : key;
+        }
+
+        function updateDiseaseUI() {
+            // Update any dynamic content if needed
+            const currentLang = localStorage.getItem('language') || 'en';
+            document.documentElement.lang = currentLang;
+        }
+    </script>
+                <strong data-i18n="diseases.commonDiseases.diarrhea.symptoms">Symptoms:</strong> <span data-i18n="diseases.commonDiseases.diarrhea.symptoms">Frequent loose stools, abdominal pain, dehydration</span><br>
+                <strong data-i18n="diseases.commonDiseases.diarrhea.prevention">Prevention:</strong> <span data-i18n="diseases.commonDiseases.diarrhea.prevention">Safe drinking water, proper food hygiene, hand washing</span>
+                <button class="learn-more-btn" onclick="learnMore('diarrhea')">Learn More</button>
+            </div>
+        </div>
+    
+        <!-- Disease Details Modal -->
+        <div id="diseaseModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <div id="diseaseDetails"></div>
+            </div>
+        </div>
+    </main>
+    <script src="js/language.js"></script>
+    <script src="js/ui.js"></script>
+</body>
+</html>
